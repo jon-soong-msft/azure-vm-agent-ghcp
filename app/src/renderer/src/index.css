@@ -1,0 +1,23 @@
+/* Global reset: keep the app exactly viewport-sized so the 100vh shell does not
+   overflow past the window (the default body margin would add a document scrollbar). */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+/* Frameless-window drag regions: the custom title bar is draggable, while
+   interactive controls inside it opt out so clicks still register. */
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}

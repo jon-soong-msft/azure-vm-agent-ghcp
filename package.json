@@ -1,0 +1,14 @@
+{
+  "name": "azure-vm-agents-ghcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Copilot agent for answering Azure questions and operating Azure VMs (info + remediation) via Azure CLI.",
+  "type": "module",
+  "scripts": {
+    "extract-pdf": "node scripts/extract-pdf.mjs",
+    "install-agent": "pwsh -NoProfile -File scripts/install-agent.ps1"
+  },
+  "devDependencies": {
+    "pdf-parse": "^1.1.1"
+  }
+}

@@ -1,0 +1,29 @@
+appId: com.azurevmops.app
+productName: Azure VM Ops
+# The Copilot SDK sidecar runs under system Node and imports @github/copilot-sdk
+# from node_modules; system Node cannot read modules from inside an asar archive,
+# so ship the app unpacked.
+asar: false
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+# The agent's skill + agent definition live one level up in the repo; ship them
+# as extraResources mirroring the dev layout so repoRoot (process.resourcesPath
+# when packaged) resolves skills/ and .github/agents/ the same way as in dev.
+extraResources:
+  - from: ../skills
+    to: skills
+  - from: ../.github/agents
+    to: .github/agents
+win:
+  target:
+    - nsis
+mac:
+  target:
+    - dmg
+linux:
+  target:
+    - AppImage
