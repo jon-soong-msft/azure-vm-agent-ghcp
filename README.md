@@ -70,6 +70,8 @@ What this project is meant to demonstrate:
 
 ---
 
+![alt text](image.png)
+
 ## Getting Started
 
 ### Prerequisites
